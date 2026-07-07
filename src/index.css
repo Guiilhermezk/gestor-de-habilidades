@@ -1,0 +1,380 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Poppins', sans-serif;
+  color: #1f2a44;
+  background: #f3f5fb;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f3f5fb;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.page-shell {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.hero-panel,
+.search-card,
+.skill-card,
+.empty-state,
+.feedback,
+.modal-card {
+  background: #ffffff;
+  border: 1px solid #dfe5f2;
+  box-shadow: 0 8px 24px rgba(31, 42, 68, 0.06);
+}
+
+.hero-panel {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: end;
+  padding: 28px;
+  border-radius: 18px;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #ffffff 0%, #eef4ff 100%);
+}
+
+.hero-copy h1,
+.search-card h2,
+.empty-state h3,
+.skill-card h3,
+.modal-header h3 {
+  margin: 0;
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.1rem, 5vw, 3.5rem);
+  line-height: 1.05;
+  margin-bottom: 10px;
+}
+
+.hero-text {
+  max-width: 540px;
+  margin: 0;
+  font-size: 1rem;
+  color: #52607a;
+}
+
+.page-tag,
+.section-label {
+  margin: 0 0 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #4f6bff;
+}
+
+.primary-button,
+.secondary-button,
+.ghost-button,
+.danger-button,
+.close-button {
+  border-radius: 10px;
+  padding: 12px 18px;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.primary-button:hover,
+.secondary-button:hover,
+.ghost-button:hover,
+.danger-button:hover,
+.close-button:hover {
+  transform: translateY(-1px);
+}
+
+.primary-button {
+  background: #4f6bff;
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(79, 107, 255, 0.22);
+}
+
+.secondary-button {
+  background: #edf2ff;
+  color: #3451d1;
+}
+
+.ghost-button {
+  background: #f5f7fd;
+  color: #42506b;
+}
+
+.danger-button {
+  background: #fff1f0;
+  color: #d14343;
+}
+
+.primary-button:disabled,
+.secondary-button:disabled,
+.ghost-button:disabled,
+.danger-button:disabled,
+.close-button:disabled,
+.search-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+  transform: none;
+}
+
+.search-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 22px 24px;
+  border-radius: 18px;
+  margin-bottom: 24px;
+}
+
+.search-card h2 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+.search-summary {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.search-summary span {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #f3f6ff;
+  color: #42506b;
+  font-size: 0.9rem;
+}
+
+.search-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.95rem;
+  color: #42506b;
+  justify-content: center;
+}
+
+.search-input-wrap {
+  position: relative;
+}
+
+.search-field input {
+  width: 100%;
+  border: 1px solid #cfd8eb;
+  border-radius: 10px;
+  padding: 15px 66px 15px 18px;
+  background: #ffffff;
+  color: #1f2a44;
+  outline: none;
+}
+
+.modal-form input[type='text'] {
+  width: 100%;
+  border: 1px solid #cfd8eb;
+  border-radius: 10px;
+  padding: 15px 18px;
+  background: #ffffff;
+  color: #1f2a44;
+  outline: none;
+}
+
+.search-field input:focus,
+.modal-form input[type='text']:focus {
+  border-color: #4f6bff;
+  box-shadow: 0 0 0 3px rgba(79, 107, 255, 0.12);
+}
+
+.search-button {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #4f6bff;
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(79, 107, 255, 0.22);
+}
+
+.search-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  gap: 18px;
+}
+
+.skill-card {
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.skill-card.is-done {
+  border-color: #cfe0ce;
+  background: #f9fffa;
+}
+
+.skill-card__top,
+.skill-card__actions,
+.modal-header,
+.modal-actions,
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.skill-card h3 {
+  margin: 18px 0 28px;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.status-pill.done {
+  background: #e7f7ea;
+  color: #2f7a43;
+}
+
+.status-pill.learning {
+  background: #fff4df;
+  color: #a56700;
+}
+
+.empty-state,
+.feedback {
+  border-radius: 18px;
+  padding: 28px;
+}
+
+.empty-state p:last-child,
+.feedback {
+  color: #52607a;
+}
+
+.feedback {
+  margin-bottom: 18px;
+}
+
+.feedback.error {
+  background: #fff3f2;
+  color: #9d2f2f;
+}
+
+.feedback.loading {
+  background: #eef4ff;
+  color: #3451d1;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(31, 42, 68, 0.38);
+}
+
+.modal-card {
+  width: min(100%, 540px);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.close-button {
+  background: #f1f4fb;
+  color: #42506b;
+}
+
+.modal-form {
+  display: grid;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.modal-form label {
+  display: grid;
+  gap: 10px;
+}
+
+.checkbox-row {
+  justify-content: flex-start;
+}
+
+.checkbox-row input {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 760px) {
+  .page-shell {
+    width: min(100% - 20px, 1120px);
+    padding-top: 20px;
+  }
+
+  .hero-panel,
+  .search-card,
+  .skill-card__top,
+  .skill-card__actions,
+  .modal-header,
+  .modal-actions {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-panel,
+  .search-card {
+    border-radius: 16px;
+  }
+
+  .hero-copy h1 {
+    max-width: none;
+  }
+}
